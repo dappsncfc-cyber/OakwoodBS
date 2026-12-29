@@ -222,7 +222,7 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
+    if (window.tailwind) tailwind.config = {
       theme: {
         extend: {
           colors: {
@@ -375,7 +375,7 @@
         </div>
 
         <!-- Mobile Menu Toggle Button -->
-        <button id="mobile-toggle" type="button" class="lg:hidden p-2 text-stone-600 hover:text-stone-900 rounded-lg focus:outline-none" aria-label="Toggle menu">
+        <button id="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2 text-stone-600 hover:text-stone-900 rounded-lg focus:outline-none" aria-label="Toggle menu">
           <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
           </svg>
@@ -601,7 +601,7 @@
         </div>
 
         <!-- Image Comparison Area -->
-        <div id="comparison-container" class="relative w-full h-[220px] xs:h-[280px] sm:h-[480px] rounded-xl overflow-hidden select-none cursor-ew-resize bg-stone-900 flex items-center justify-center">
+        <div id="comparison-container" style="touch-action: pan-y;" class="relative w-full h-[220px] xs:h-[280px] sm:h-[480px] rounded-xl overflow-hidden select-none cursor-ew-resize bg-stone-900 flex items-center justify-center">
           <!-- After Image (Background) -->
           <img 
             id="after-image"
@@ -689,7 +689,7 @@
       <div class="flex flex-wrap justify-center gap-8">
         
         <!-- Service 1: Extensions -->
-        <div data-service="extensions" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="extensions" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/extension1.webp" alt="Home extensions in Norfolk" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -725,7 +725,7 @@
         </div>
 
         <!-- Service 2: Conversions -->
-        <div data-service="conversions" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="conversions" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/conversions-1.webp" alt="Conversions in North Norfolk" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -761,7 +761,7 @@
         </div>
 
         <!-- Service 3: Renovations -->
-        <div data-service="renovations" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="renovations" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-renovations.webp" alt="Home renovations in Norfolk" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
@@ -797,7 +797,7 @@
         </div>
 
         <!-- Service 4: Kitchens -->
-        <div data-service="kitchens" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="kitchens" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-kitchens.webp" alt="Kitchen installations" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -833,7 +833,7 @@
         </div>
 
         <!-- Service 5: Windows & Doors -->
-        <div data-service="windows" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="windows" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-windows.webp" alt="Windows and doors installation" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -869,7 +869,7 @@
         </div>
 
         <!-- Service 6: Bathrooms & Wet Rooms -->
-        <div data-service="bathrooms" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="bathrooms" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-bathrooms-2.webp" alt="Bathrooms and wet rooms" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -905,7 +905,7 @@
         </div>
 
         <!-- Service 7: Roofing -->
-        <div data-service="roofing" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="roofing" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-roofing.webp" alt="Roofing services in Norfolk" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -941,7 +941,7 @@
         </div>
 
         <!-- Service 8: Pointing & Bricklaying -->
-        <div data-service="pointing" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="pointing" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-pointing.webp" alt="Traditional brick and mortar pointing" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -977,7 +977,7 @@
         </div>
 
         <!-- Service 9: Plastering & Rendering -->
-        <div data-service="plastering" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="plastering" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-plastering-5.webp" alt="Plastering and rendering" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -1013,7 +1013,7 @@
         </div>
 
         <!-- Service 10: Plumbing & Heating -->
-        <div data-service="plumbing" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="plumbing" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-plumbing.webp" alt="Plumbing and heating services" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -1049,7 +1049,7 @@
         </div>
 
         <!-- Service 11: Underfloor Heating -->
-        <div data-service="underfloor_heating" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="underfloor_heating" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-ufh.webp" alt="Underfloor heating installation" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -1085,7 +1085,7 @@
         </div>
 
         <!-- Service 12: Electrical Works -->
-        <div data-service="electrical" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="electrical" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-electrical.webp" alt="Electrical works" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -1121,7 +1121,7 @@
         </div>
 
         <!-- Service 13: Damp Proofing & Timber Treatment -->
-        <div data-service="damp_proofing" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="damp_proofing" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-damp.webp" alt="Damp proofing and timber treatments" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -1157,7 +1157,7 @@
         </div>
 
         <!-- Service 14: Landscaping & Groundworks -->
-        <div data-service="landscaping" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div data-service="landscaping" tabindex="0" role="button" class="service-card cursor-pointer group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
             <div class="h-52 overflow-hidden bg-stone-100 relative">
               <img src="images/service-landscaping.webp" alt="Landscaping and outdoor paving" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -1474,7 +1474,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
 
                   <!-- Extension -->
-                  <div data-project-type="Extension" class="project-card cursor-pointer border-2 border-navy-700 bg-navy-50/80 rounded-xl p-4 transition duration-200 flex flex-col justify-between">
+                  <div data-project-type="Extension" tabindex="0" role="radio" aria-checked="false" class="project-card cursor-pointer border-2 border-navy-700 bg-navy-50/80 rounded-xl p-4 transition duration-200 flex flex-col justify-between">
                     <div>
                       <svg class="w-6 h-6 text-navy-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                       <h4 class="font-bold text-sm text-navy-900">Extension</h4>
@@ -1483,7 +1483,7 @@
                   </div>
 
                   <!-- Renovation -->
-                  <div data-project-type="Renovation" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
+                  <div data-project-type="Renovation" tabindex="0" role="radio" aria-checked="false" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
                     <div>
                       <svg class="w-6 h-6 text-navy-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                       <h4 class="font-bold text-sm text-navy-900">Renovation</h4>
@@ -1492,7 +1492,7 @@
                   </div>
 
                   <!-- Conversion -->
-                  <div data-project-type="Conversion" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
+                  <div data-project-type="Conversion" tabindex="0" role="radio" aria-checked="false" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
                     <div>
                       <svg class="w-6 h-6 text-navy-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
                       <h4 class="font-bold text-sm text-navy-900">Conversion</h4>
@@ -1501,7 +1501,7 @@
                   </div>
 
                   <!-- Kitchen -->
-                  <div data-project-type="Kitchen" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
+                  <div data-project-type="Kitchen" tabindex="0" role="radio" aria-checked="false" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
                     <div>
                       <svg class="w-6 h-6 text-navy-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                       <h4 class="font-bold text-sm text-navy-900">Kitchen</h4>
@@ -1510,7 +1510,7 @@
                   </div>
 
                   <!-- Bathroom -->
-                  <div data-project-type="Bathroom" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
+                  <div data-project-type="Bathroom" tabindex="0" role="radio" aria-checked="false" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
                     <div>
                       <svg class="w-6 h-6 text-navy-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                       <h4 class="font-bold text-sm text-navy-900">Bathroom</h4>
@@ -1519,7 +1519,7 @@
                   </div>
 
                   <!-- Landscaping -->
-                  <div data-project-type="Landscaping" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
+                  <div data-project-type="Landscaping" tabindex="0" role="radio" aria-checked="false" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
                     <div>
                       <svg class="w-6 h-6 text-navy-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
                       <h4 class="font-bold text-sm text-navy-900">Landscaping</h4>
@@ -1528,7 +1528,7 @@
                   </div>
 
                   <!-- Other -->
-                  <div data-project-type="Other" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
+                  <div data-project-type="Other" tabindex="0" role="radio" aria-checked="false" class="project-card cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-4 transition duration-200 flex flex-col justify-between">
                     <div>
                       <svg class="w-6 h-6 text-navy-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                       <h4 class="font-bold text-sm text-navy-900">Other</h4>
@@ -1546,16 +1546,16 @@
                   WHEN ARE YOU HOPING TO START? <span class="text-red-500">*</span>
                 </label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div data-timing="As soon as possible" class="timing-pill cursor-pointer border-2 border-navy-700 bg-navy-50/80 rounded-xl p-3.5 text-sm font-semibold text-navy-900 transition">
+                  <div data-timing="As soon as possible" tabindex="0" role="radio" aria-checked="false" class="timing-pill cursor-pointer border-2 border-navy-700 bg-navy-50/80 rounded-xl p-3.5 text-sm font-semibold text-navy-900 transition">
                     As soon as possible
                   </div>
-                  <div data-timing="Within 3 months" class="timing-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3.5 text-sm font-medium text-stone-700 transition">
+                  <div data-timing="Within 3 months" tabindex="0" role="radio" aria-checked="false" class="timing-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3.5 text-sm font-medium text-stone-700 transition">
                     Within 3 months
                   </div>
-                  <div data-timing="3–6 months" class="timing-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3.5 text-sm font-medium text-stone-700 transition">
+                  <div data-timing="3–6 months" tabindex="0" role="radio" aria-checked="false" class="timing-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3.5 text-sm font-medium text-stone-700 transition">
                     3–6 months
                   </div>
-                  <div data-timing="6+ months / just exploring" class="timing-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3.5 text-sm font-medium text-stone-700 transition">
+                  <div data-timing="6+ months / just exploring" tabindex="0" role="radio" aria-checked="false" class="timing-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3.5 text-sm font-medium text-stone-700 transition">
                     6+ months / just exploring
                   </div>
                 </div>
@@ -1568,22 +1568,22 @@
                   ROUGH BUDGET (OPTIONAL)
                 </label>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div data-budget="Under £10k" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
+                  <div data-budget="Under £10k" tabindex="0" role="radio" aria-checked="false" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
                     Under £10k
                   </div>
-                  <div data-budget="£10k–£25k" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
+                  <div data-budget="£10k–£25k" tabindex="0" role="radio" aria-checked="false" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
                     £10k–£25k
                   </div>
-                  <div data-budget="£25k–£50k" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
+                  <div data-budget="£25k–£50k" tabindex="0" role="radio" aria-checked="false" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
                     £25k–£50k
                   </div>
-                  <div data-budget="£50k–£100k" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
+                  <div data-budget="£50k–£100k" tabindex="0" role="radio" aria-checked="false" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
                     £50k–£100k
                   </div>
-                  <div data-budget="Over £100k" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
+                  <div data-budget="Over £100k" tabindex="0" role="radio" aria-checked="false" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
                     Over £100k
                   </div>
-                  <div data-budget="Not sure yet" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
+                  <div data-budget="Not sure yet" tabindex="0" role="radio" aria-checked="false" class="budget-pill cursor-pointer border border-stone-200 hover:border-navy-700 bg-white rounded-xl p-3 text-sm font-medium text-stone-700 text-center transition">
                     Not sure yet
                   </div>
                 </div>
@@ -1760,7 +1760,7 @@
   </section>
 
   <!-- Glassmorphic Project Case Study Pop-Up Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 hidden opacity-0 transition-opacity duration-300">
+  <div id="project-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 md:p-8 hidden opacity-0 transition-opacity duration-300">
     <!-- Backdrop Blur Overlay -->
     <div id="project-modal-backdrop" class="fixed inset-0 bg-navy-950/80 backdrop-blur-md transition-opacity"></div>
 
@@ -1886,7 +1886,7 @@
   </div>
 
   <!-- Glassmorphic Service Details & Image Carousel Modal -->
-  <div id="service-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 hidden opacity-0 transition-opacity duration-300">
+  <div id="service-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 md:p-8 hidden opacity-0 transition-opacity duration-300">
     <!-- Backdrop Blur Overlay -->
     <div id="modal-backdrop" class="fixed inset-0 bg-navy-950/70 backdrop-blur-md transition-opacity"></div>
 
@@ -2047,13 +2047,15 @@
 
     if (mobileToggle && mobileMenu) {
       mobileToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileToggle.setAttribute('aria-expanded', String(!isHidden));
       });
 
       // Close menu when a link is clicked
       mobileMenu.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
           mobileMenu.classList.add('hidden');
+          mobileToggle.setAttribute('aria-expanded', 'false');
         });
       });
     }
@@ -2959,7 +2961,7 @@
         const contactMethod = document.querySelector('input[name="contact_method"]:checked')?.value || 'Telephone';
         const plans = plansText.value.trim();
 
-        if (!fullname || !email || !postcode || !consent) {
+        if (!fullname || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !postcode || !consent) {
           if (step3Error) step3Error.classList.remove('hidden');
           return;
         }
@@ -2991,7 +2993,7 @@ ${plans}
         const mailtoUrl = `mailto:oakwoodbs11@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
         // Open in a new browser window/tab to connect to default email client
-        window.open(mailtoUrl, '_blank');
+        window.location.href = mailtoUrl;
 
         enquirySuccess.classList.remove('hidden');
         enquirySubmitBtn.classList.add('hidden');
@@ -3279,7 +3281,12 @@ ${plans}
 
     function initProjectMap() {
       const mapContainer = document.getElementById('project-map');
-      if (!mapContainer || typeof L === 'undefined') return;
+      if (!mapContainer || typeof L === 'undefined') {
+        // Map library unavailable: project cards and town filters must still work
+        renderProjectCards(oakwoodProjects);
+        setupTownFilterListeners();
+        return;
+      }
 
       // Initialise Leaflet Map
       projectMap = L.map('project-map', {
@@ -3512,7 +3519,7 @@ ${plans}
       }
 
       cardsGrid.innerHTML = projectsToRender.map(proj => `
-        <article id="card-${proj.id}" itemscope itemtype="https://schema.org/CreativeWork" class="project-card-item bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-md hover:shadow-xl transition duration-300 flex flex-col justify-between cursor-pointer group" onclick="openProjectModal('${proj.id}')">
+        <article id="card-${proj.id}" itemscope itemtype="https://schema.org/CreativeWork" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${proj.id}');}" class="project-card-item bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-gold-500 shadow-md hover:shadow-xl transition duration-300 flex flex-col justify-between cursor-pointer group" onclick="openProjectModal('${proj.id}')">
           <div>
             <div class="h-56 overflow-hidden relative bg-stone-200">
               <img src="${proj.image}" alt="${proj.title}" itemprop="image" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/153460/fff?text=${encodeURIComponent(proj.title)}';" />
@@ -3612,6 +3619,16 @@ ${plans}
     } else {
       initProjectMap();
     }
+  </script>
+
+  <script>
+    // Keyboard activation for clickable cards/pills (no visual change)
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.service-card, .project-card, .timing-pill, .budget-pill')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
   </script>
 </body>
 </html>
