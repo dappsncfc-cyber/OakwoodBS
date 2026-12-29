@@ -1,0 +1,51 @@
+name: Optimise images
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - image-tidy-dec29
+    paths:
+      - ".github/workflows/optimise-images.yml"
+      - "scripts/optimise_images.py"
+      - "images/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimise-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  optimise-images:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: python -m pip install Pillow
+
+      - name: Optimise images
+        run: python3 scripts/optimise_images.py
+
+      - name: Commit optimised images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/
+          if git diff --cached --quiet; then
+            echo "No image changes to commit."
+            exit 0
+          fi
+          git commit -m "Optimise images"
+          git push origin "HEAD:${{ github.ref_name }}"
